@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -256,10 +257,163 @@ font-size:13px;
 opacity:.7;
 }
 
+.credit{
+    text-align:center;
+    margin-top:25px;
+    padding-top:15px;
+    border-top:1px solid rgba(255,255,255,.1);
+    color:rgba(255,255,255,.6);
+    font-size:12px;
+    font-weight:500;
+}
+
+#splashScreen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+background:
+linear-gradient(
+135deg,
+#020617,
+#0f172a,
+#1e293b
+);
+
+z-index:99999;
+
+transition:0.8s;
+}
+
+.arproject-logo{
+font-family:'Orbitron',sans-serif;
+font-size:72px;
+font-weight:800;
+letter-spacing:6px;
+
+background:linear-gradient(
+90deg,
+#60a5fa,
+#38bdf8,
+#a855f7
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+text-shadow:
+0 0 25px rgba(96,165,250,.5);
+
+animation:pulseLogo 2s infinite;
+}
+
+.arproject-subtitle{
+margin-top:15px;
+font-size:22px;
+letter-spacing:4px;
+color:white;
+}
+
+.arproject-version{
+margin-top:10px;
+font-size:14px;
+color:#94a3b8;
+letter-spacing:3px;
+}
+
+font-family:'Orbitron',sans-serif;
+
+font-size:72px;
+
+font-weight:800;
+
+letter-spacing:6px;
+
+background:
+linear-gradient(
+90deg,
+#60a5fa,
+#38bdf8,
+#a855f7
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+text-shadow:
+0 0 25px rgba(96,165,250,.5);
+
+animation:pulseLogo 2s infinite;
+
+}
+
+.arproject-subtitle{
+
+margin-top:15px;
+
+font-size:22px;
+
+letter-spacing:4px;
+
+color:white;
+
+}
+
+.arproject-version{
+
+margin-top:10px;
+
+font-size:14px;
+
+color:#94a3b8;
+
+letter-spacing:3px;
+
+}
+
+@keyframes pulseLogo{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.05);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
 </style>
 </head>
 
 <body>
+
+<div id="splashScreen">
+
+    <div class="arproject-logo">
+        ARProject
+    </div>
+
+    <div class="arproject-subtitle">
+        Brankas Password
+    </div>
+
+    <div class="arproject-version">
+        Version 1.0
+    </div>
+
+</div>
 
 <div class="container">
 
@@ -429,6 +583,10 @@ onkeyup="filterPasswords()">
 
 </div>
 
+</div>
+
+<div class="credit">
+    🔐 ARProject - Brankas Password v1.0
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
@@ -1268,6 +1426,29 @@ console.log(
 /* ==================================
    PENUTUP SCRIPT
 ================================== */
+
+window.addEventListener(
+"load",
+()=>{
+
+setTimeout(()=>{
+
+const splash =
+document.getElementById(
+"splashScreen"
+);
+
+splash.style.opacity = "0";
+
+setTimeout(()=>{
+
+splash.remove();
+
+},800);
+
+},3500);
+
+});
 
 </script>
 
